@@ -11,11 +11,11 @@ use commands::AppStateV2;
 use db::Repository;
 
 fn default_db_path() -> PathBuf {
-    if let Ok(custom) = std::env::var("PHOENIX_TTS_DB_PATH") {
+    if let Ok(custom) = std::env::var("TAURI_TTS_DB_PATH") {
         return PathBuf::from(custom);
     }
     let base = dirs_data_local().unwrap_or_else(|| PathBuf::from("."));
-    base.join("phoenix_tts_desktop").join("studio.sqlite")
+    base.join("tauri_tts").join("studio.sqlite")
 }
 
 /// Prefer platform data dir without extra deps: $HOME/Library/Application Support on macOS,
@@ -81,9 +81,9 @@ pub fn run_cli(args: &[String]) -> Result<String, String> {
     use elevenlabs::FakeElevenLabsClient;
     use service::AudioService;
 
-    let mut db_path = std::env::var("PHOENIX_TTS_DB_PATH").unwrap_or_else(|_| {
+    let mut db_path = std::env::var("TAURI_TTS_DB_PATH").unwrap_or_else(|_| {
         let tmp = std::env::temp_dir().join(format!(
-            "phoenix_tts_cli_{}.sqlite",
+            "tauri_tts_cli_{}.sqlite",
             std::process::id()
         ));
         tmp.to_string_lossy().into_owned()

@@ -1,12 +1,12 @@
 [package]
-name = "phoenix_tts_desktop"
+name = "tauri_tts"
 version = "0.1.0"
 description = "Local TTS studio (Tauri + SQLite) without login"
 authors = ["you"]
 edition = "2021"
 
 [lib]
-name = "phoenix_tts_desktop_lib"
+name = "tauri_tts_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

@@ -1,4 +1,4 @@
-# Phoenix TTS Studio (Tauri + SQLite)
+# Tauri TTS (Tauri + SQLite)
 
 Desktop migration of the Phoenix TTS studio **without login or password**.
 
@@ -34,17 +34,17 @@ Optional env:
 |---|---|
 | `ELEVENLABS_API_KEY` | Real synthesis / remote voice sync |
 | `ELEVENLABS_BASE_URL` | Override API base (default `https://api.elevenlabs.io`) |
-| `PHOENIX_TTS_DB_PATH` | Custom SQLite path |
+| `TAURI_TTS_DB_PATH` | Custom SQLite path |
 
 ## Headless CLI (no GUI)
 
 ```bash
 cd src-tauri
-cargo run --bin phoenix_tts_cli -- --fake --db ./studio-dev.sqlite status
-cargo run --bin phoenix_tts_cli -- --fake --db ./studio-dev.sqlite list-voices
-cargo run --bin phoenix_tts_cli -- --fake --db ./studio-dev.sqlite create-generation \
+cargo run --bin tauri_tts_cli -- --fake --db ./studio-dev.sqlite status
+cargo run --bin tauri_tts_cli -- --fake --db ./studio-dev.sqlite list-voices
+cargo run --bin tauri_tts_cli -- --fake --db ./studio-dev.sqlite create-generation \
   --text "Olá, este é um texto de teste para o CLI de TTS."
-cargo run --bin phoenix_tts_cli -- --fake --db ./studio-dev.sqlite list-generations
+cargo run --bin tauri_tts_cli -- --fake --db ./studio-dev.sqlite list-generations
 ```
 
 ## Tests (TDD)

@@ -1,5 +1,5 @@
 {
-  "name": "phoenix_tts_desktop",
+  "name": "tauri_tts",
   "private": true,
   "version": "0.1.0",
   "type": "module",

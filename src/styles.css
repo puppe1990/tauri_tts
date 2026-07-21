@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Match Phoenix TTS studio shell (layouts.ex + audio_live.ex tokens) */
+/* Match original Phoenix TTS studio shell (layouts.ex + audio_live.ex tokens) */
 :root {
   color-scheme: dark;
   font-family: "Segoe UI", "SF Pro Text", system-ui, sans-serif;
