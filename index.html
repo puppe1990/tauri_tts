@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phoenix TTS · Operação ElevenLabs</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body class="bg-[#07111f] text-[#f7f1e8]">
+    <div
+      class="relative min-h-screen overflow-hidden bg-[#07111f] text-[#f7f1e8]"
+    >
+      <div
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(216,137,90,0.18),transparent_28%),radial-gradient(circle_at_80%_10%,rgba(109,213,237,0.16),transparent_24%),linear-gradient(180deg,#09111d_0%,#050914_100%)]"
+      ></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/10"></div>
+
+      <main class="relative z-10">
+        <section class="px-4 pb-14 pt-6 sm:px-6 lg:px-8 lg:pb-20">
+          <div class="mx-auto flex w-full max-w-7xl flex-col gap-8">
+            <!-- Top nav header (matches original) -->
+            <header
+              class="rounded-[2rem] border border-white/10 bg-[#0a1120]/90 px-5 py-5 sm:px-6"
+            >
+              <div
+                class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between"
+              >
+                <div>
+                  <p
+                    class="text-[11px] uppercase tracking-[0.28em] text-[#7fd6e8]/70"
+                  >
+                    Phoenix TTS
+                  </p>
+                  <h1 class="mt-2 text-2xl font-semibold text-[#f7f1e8]">
+                    Operação ElevenLabs
+                  </h1>
+                </div>
+                <nav class="flex flex-wrap gap-3 text-sm" id="main-nav">
+                  <button
+                    type="button"
+                    data-view="studio"
+                    class="nav-link rounded-full border px-4 py-2 transition"
+                  >
+                    Studio
+                  </button>
+                  <button
+                    type="button"
+                    data-view="clone"
+                    class="nav-link rounded-full border px-4 py-2 transition"
+                  >
+                    Clone Voice
+                  </button>
+                  <button
+                    type="button"
+                    data-view="recentes"
+                    class="nav-link rounded-full border px-4 py-2 transition"
+                  >
+                    Recentes
+                  </button>
+                  <button
+                    type="button"
+                    data-view="config"
+                    class="nav-link rounded-full border px-4 py-2 transition"
+                  >
+                    Configuração
+                  </button>
+                </nav>
+              </div>
+            </header>
+
+            <!-- CONFIG -->
+            <section id="view-config" class="grid gap-6 hidden">
+              <article
+                class="rounded-[2rem] border border-white/10 bg-[#0a1120]/90 p-5 sm:p-6"
+              >
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <p
+                      class="text-[11px] uppercase tracking-[0.28em] text-[#7fd6e8]/70"
+                    >
+                      Configuração
+                    </p>
+                    <h2 class="mt-2 text-2xl font-semibold text-[#f7f1e8]">
+                      Conta ElevenLabs
+                    </h2>
+                  </div>
+                  <div
+                    id="config-status-pill"
+                    class="rounded-full border border-white/10 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-white/50"
+                  >
+                    —
+                  </div>
+                </div>
+                <div
+                  id="config-body"
+                  class="mt-6 rounded-[1.4rem] border border-dashed border-white/10 p-5 text-sm text-white/50"
+                >
+                  Status da API local.
+                </div>
+              </article>
+            </section>
+
+            <!-- STUDIO -->
+            <section
+              id="view-studio"
+              class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0b1325]/90 shadow-[0_40px_120px_rgba(0,0,0,0.45)]"
+            >
+              <div
+                class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,184,120,0.16),transparent_26%),radial-gradient(circle_at_75%_20%,rgba(106,224,255,0.16),transparent_22%)]"
+              ></div>
+              <div class="relative p-5 sm:p-8 xl:p-10">
+                <div
+                  class="mx-auto max-w-5xl rounded-[1.9rem] border border-white/10 bg-[#08101f]/88 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:p-8 xl:p-10"
+                >
+                  <div
+                    class="flex flex-col gap-6 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between"
+                  >
+                    <div class="max-w-3xl">
+                      <p
+                        class="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#7fd6e8]/70"
+                      >
+                        Nova geração
+                      </p>
+                      <h1
+                        class="serif-display mt-3 text-4xl font-semibold leading-none text-[#f7f1e8] sm:text-5xl"
+                      >
+                        Transforme texto em voz
+                      </h1>
+                      <p
+                        class="mt-4 text-base leading-7 text-[#d6d0c7]/72 sm:text-lg"
+                      >
+                        Fluxo direto para operação: texto, voz, modelo e saída
+                        pronta sem ruído de integração.
+                      </p>
+                    </div>
+                    <div
+                      class="flex flex-wrap gap-3 text-xs uppercase tracking-[0.22em] text-white/42"
+                    >
+                      <span
+                        id="char-pill"
+                        class="rounded-full border border-white/10 px-3 py-2"
+                        >0 / 5000 chars</span
+                      >
+                      <span
+                        id="credit-pill"
+                        class="rounded-full border border-white/10 px-3 py-2"
+                        >0 credits</span
+                      >
+                      <span
+                        id="usage-pill"
+                        class="rounded-full border border-white/10 px-3 py-2"
+                        >vazio</span
+                      >
+                    </div>
+                  </div>
+
+                  <div
+                    id="api-key-banner"
+                    class="mt-6 hidden rounded-[1.5rem] border border-[#f29c6b]/30 bg-[#f29c6b]/10 p-4 text-sm text-[#ffe0cf]"
+                  >
+                    <p
+                      class="font-semibold uppercase tracking-[0.14em] text-[#ffd9c9]"
+                    >
+                      ElevenLabs não configurado
+                    </p>
+                    <p class="mt-2 leading-6">
+                      Defina <code>ELEVENLABS_API_KEY</code> no ambiente para
+                      liberar a geração e o carregamento automático do catálogo.
+                    </p>
+                  </div>
+
+                  <div
+                    id="form-feedback"
+                    class="mt-6 hidden rounded-[1.5rem] border p-4 text-sm leading-6"
+                  ></div>
+
+                  <form id="tts-form" class="mt-6 space-y-6">
+                    <fieldset
+                      class="grid gap-6 xl:grid-cols-[1.25fr_0.75fr]"
+                    >
+                      <div
+                        class="rounded-[1.45rem] border border-white/[0.08] bg-white/[0.02] p-4"
+                      >
+                        <div class="flex items-center justify-between gap-4">
+                          <label
+                            for="text"
+                            class="text-sm font-semibold text-[#f7f1e8]"
+                            >Texto</label
+                          >
+                          <div class="text-right">
+                            <p
+                              class="text-xs uppercase tracking-[0.18em] text-white/38"
+                            >
+                              consumo estimado
+                            </p>
+                            <p
+                              id="char-counter"
+                              class="mt-1 text-sm font-medium text-[#7fd6e8]"
+                            >
+                              0 / 5000
+                            </p>
+                          </div>
+                        </div>
+                        <textarea
+                          id="text"
+                          name="text"
+                          rows="8"
+                          maxlength="10000"
+                          placeholder="Cole aqui o texto que será enviado para a ElevenLabs."
+                          class="mt-3 min-h-52 w-full rounded-[1.6rem] border border-white/10 bg-[linear-gradient(180deg,#10192d_0%,#0c1527_100%)] px-5 py-4 text-base leading-7 text-[#f7f1e8] placeholder:text-white/28 focus:outline-none focus:border-[#7fd6e8]/40"
+                          required
+                        ></textarea>
+                        <div
+                          class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs"
+                        >
+                          <span
+                            class="uppercase tracking-[0.18em] text-white/34"
+                          >
+                            limite prático para operação rápida
+                          </span>
+                          <span
+                            id="usage-hint"
+                            class="font-semibold text-white/45"
+                            >Digite o texto da geração</span
+                          >
+                        </div>
+                        <div
+                          class="mt-4 rounded-[1.2rem] border border-white/10 bg-[#0d1729] px-4 py-4"
+                        >
+                          <div
+                            class="flex flex-wrap items-center justify-between gap-3"
+                          >
+                            <div>
+                              <p
+                                class="text-[11px] uppercase tracking-[0.18em] text-white/35"
+                              >
+                                estimativa de gasto
+                              </p>
+                              <p
+                                id="credit-estimate"
+                                class="mt-2 text-lg font-semibold text-[#f7f1e8]"
+                              >
+                                0 credits
+                              </p>
+                            </div>
+                          </div>
+                          <p class="mt-3 text-sm leading-6 text-white/55">
+                            Estimativa baseada no tamanho do texto. O custo real
+                            pode variar conforme a conta e a voz usada.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="space-y-4">
+                        <div
+                          class="rounded-[1.45rem] border border-white/[0.08] bg-white/[0.02] p-4"
+                        >
+                          <p
+                            class="text-xs uppercase tracking-[0.22em] text-[#7fd6e8]/70"
+                          >
+                            Básico
+                          </p>
+
+                          <label
+                            class="mb-1 mt-4 block text-sm font-medium text-[#f7f1e8]"
+                            for="voice_id"
+                            >Voz</label
+                          >
+                          <select
+                            id="voice_id"
+                            name="voice_id"
+                            class="w-full rounded-[1.1rem] border border-white/10 bg-[#111b2f] px-4 py-3 text-sm text-[#f7f1e8]"
+                            required
+                          >
+                            <option value="">Carregando vozes…</option>
+                          </select>
+
+                          <label
+                            class="mb-1 mt-4 block text-sm font-medium text-[#f7f1e8]"
+                            for="model_id"
+                            >Modelo</label
+                          >
+                          <select
+                            id="model_id"
+                            name="model_id"
+                            class="w-full rounded-[1.1rem] border border-white/10 bg-[#111b2f] px-4 py-3 text-sm text-[#f7f1e8]"
+                            required
+                          >
+                            <option value="eleven_multilingual_v2">
+                              Eleven Multilingual v2
+                            </option>
+                            <option value="eleven_turbo_v2_5">
+                              Eleven Turbo v2.5
+                            </option>
+                            <option value="eleven_flash_v2_5">
+                              Eleven Flash v2.5
+                            </option>
+                          </select>
+
+                          <label
+                            class="mb-1 mt-4 block text-sm font-medium text-[#f7f1e8]"
+                            for="language_code"
+                            >Idioma</label
+                          >
+                          <select
+                            id="language_code"
+                            name="language_code"
+                            class="w-full rounded-[1.1rem] border border-white/10 bg-[#111b2f] px-4 py-3 text-sm text-[#f7f1e8]"
+                          >
+                            <option value="pt">Português</option>
+                            <option value="en">Inglês</option>
+                            <option value="es">Espanhol</option>
+                            <option value="fr">Francês</option>
+                            <option value="it">Italiano</option>
+                            <option value="de">Alemão</option>
+                            <option value="ja">Japonês</option>
+                          </select>
+
+                          <div
+                            class="mt-4 rounded-[1.2rem] border border-white/10 bg-[#0d1729] px-4 py-3 text-sm text-white/60"
+                          >
+                            <p class="font-medium text-[#f7f1e8]">
+                              Última configuração usada
+                            </p>
+                            <p id="config-summary" class="mt-2 leading-6">
+                              —
+                            </p>
+                          </div>
+                        </div>
+
+                        <div
+                          class="rounded-[1.45rem] border border-white/[0.08] bg-white/[0.02] p-4"
+                        >
+                          <button
+                            type="button"
+                            id="toggle-advanced"
+                            class="flex w-full items-center justify-between text-left"
+                          >
+                            <div>
+                              <p
+                                class="text-xs uppercase tracking-[0.22em] text-[#7fd6e8]/70"
+                              >
+                                Avançado
+                              </p>
+                              <p class="mt-1 text-sm text-white/58">
+                                Qualidade, output, idioma e Voice ID manual
+                                quando necessário.
+                              </p>
+                            </div>
+                            <span
+                              id="advanced-label"
+                              class="text-xs uppercase tracking-[0.18em] text-white/38"
+                              >mostrar</span
+                            >
+                          </button>
+
+                          <div id="advanced-panel" class="mt-4 hidden space-y-3 border-t border-white/10 pt-4">
+                            <label class="block text-sm font-medium text-[#f7f1e8]" for="quality_preset"
+                              >Preset de qualidade</label
+                            >
+                            <select
+                              id="quality_preset"
+                              name="quality_preset"
+                              class="w-full rounded-[1.1rem] border border-white/10 bg-[#111b2f] px-4 py-3 text-[#f7f1e8]"
+                            >
+                              <option value="high">Alta fidelidade</option>
+                              <option value="balanced">Equilibrado</option>
+                              <option value="consistent">Mais consistente</option>
+                            </select>
+
+                            <div class="grid gap-3 md:grid-cols-2">
+                              <div>
+                                <label class="mb-1 block text-sm font-medium text-[#f7f1e8]" for="stability"
+                                  >Stability</label
+                                >
+                                <input
+                                  id="stability"
+                                  name="stability"
+                                  type="number"
+                                  min="0"
+                                  max="1"
+                                  step="0.05"
+                                  value="0.35"
+                                  class="w-full rounded-[1.1rem] border border-white/10 bg-[#111b2f] px-4 py-3 text-[#f7f1e8]"
+                                />
+                              </div>
+                              <div>
+                                <label
+                                  class="mb-1 block text-sm font-medium text-[#f7f1e8]"
+                                  for="similarity_boost"
+                                  >Similarity boost</label
+                                >
+                                <input
+                                  id="similarity_boost"
+                                  name="similarity_boost"
+                                  type="number"
+                                  min="0"
+                                  max="1"
+                                  step="0.05"
+                                  value="0.9"
+                                  class="w-full rounded-[1.1rem] border border-white/10 bg-[#111b2f] px-4 py-3 text-[#f7f1e8]"
+                                />
+                              </div>
+                            </div>
+
+                            <div class="grid gap-3 md:grid-cols-2">
+                              <div>
+                                <label class="mb-1 block text-sm font-medium text-[#f7f1e8]" for="style"
+                                  >Style exaggeration</label
+                                >
+                                <input
+                                  id="style"
+                                  name="style"
+                                  type="number"
+                                  min="0"
+                                  max="1"
+                                  step="0.05"
+                                  value="0.15"
+                                  class="w-full rounded-[1.1rem] border border-white/10 bg-[#111b2f] px-4 py-3 text-[#f7f1e8]"
+                                />
+                              </div>
+                              <div>
+                                <label
+                                  class="mb-1 block text-sm font-medium text-[#f7f1e8]"
+                                  for="speaker_boost"
+                                  >Speaker boost</label
+                                >
+                                <select
+                                  id="speaker_boost"
+                                  name="speaker_boost"
+                                  class="w-full rounded-[1.1rem] border border-white/10 bg-[#111b2f] px-4 py-3 text-[#f7f1e8]"
+                                >
+                                  <option value="true">Ligado</option>
+                                  <option value="false">Desligado</option>
+                                </select>
+                              </div>
+                            </div>
+
+                            <div
+                              class="rounded-[1.2rem] border border-white/10 bg-[#0d1729] px-4 py-3 text-sm text-white/58"
+                            >
+                              <p class="font-medium text-[#f7f1e8]">
+                                Leitura de qualidade
+                              </p>
+                              <p id="quality-hint" class="mt-2 leading-6">
+                                Alta fidelidade: mais expressão e proximidade da
+                                voz original.
+                              </p>
+                            </div>
+
+                            <label
+                              class="block text-sm font-medium text-[#f7f1e8]"
+                              for="output_format"
+                              >Output format</label
+                            >
+                            <select
+                              id="output_format"
+                              name="output_format"
+                              class="w-full rounded-[1.1rem] border border-white/10 bg-[#111b2f] px-4 py-3 text-[#f7f1e8]"
+                            >
+                              <option value="mp3_44100_128">mp3_44100_128</option>
+                              <option value="mp3_44100_192">mp3_44100_192</option>
+                              <option value="mp3_44100_64">mp3_44100_64</option>
+                              <option value="pcm_16000">pcm_16000</option>
+                              <option value="pcm_22050">pcm_22050</option>
+                              <option value="pcm_24000">pcm_24000</option>
+                              <option value="pcm_44100">pcm_44100</option>
+                            </select>
+
+                            <div
+                              class="rounded-[1.2rem] border border-white/10 bg-[#0d1729] px-4 py-3 text-sm text-white/58"
+                            >
+                              <p class="font-medium text-[#f7f1e8]">
+                                Voice ID atual
+                              </p>
+                              <p id="voice-id-display" class="mt-2 break-all">
+                                —
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+
+                    <div
+                      id="empty-voices"
+                      class="hidden rounded-[1.45rem] border border-dashed border-white/10 px-4 py-4 text-sm text-white/50"
+                    >
+                      Nenhuma voz carregada. Se a API estiver configurada,
+                      sincronize as vozes; ou use um Voice ID manual.
+                    </div>
+
+                    <div
+                      class="flex flex-col gap-4 border-t border-white/10 pt-5 lg:flex-row lg:items-center lg:justify-between"
+                    >
+                      <div>
+                        <p class="text-sm font-medium text-white/58">
+                          O áudio entra no histórico local com player, download e
+                          reaproveitamento de configuração.
+                        </p>
+                        <p
+                          class="mt-1 text-xs uppercase tracking-[0.2em] text-white/30"
+                        >
+                          submit com trava visual e persistência local
+                        </p>
+                      </div>
+                      <div class="flex flex-col gap-3 sm:flex-row">
+                        <button
+                          type="button"
+                          id="btn-sync-voices"
+                          class="inline-flex w-full items-center justify-center rounded-full border border-white/10 px-6 py-4 text-sm font-semibold uppercase tracking-[0.14em] text-[#7fd6e8] transition hover:border-[#7fd6e8]/40 hover:bg-[#0f1b31] lg:w-auto"
+                        >
+                          Sincronizar vozes
+                        </button>
+                        <button
+                          type="submit"
+                          id="btn-generate"
+                          class="inline-flex w-full items-center justify-center rounded-full bg-[#7fe3f5] px-8 py-4 text-sm font-semibold uppercase tracking-[0.18em] text-[#07111f] transition hover:bg-[#a2edfa] disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto lg:min-w-72"
+                        >
+                          Gerar áudio
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>
+
+            <!-- CLONE (visual parity; desktop uses same shell) -->
+            <section
+              id="view-clone"
+              class="relative hidden overflow-hidden rounded-[2rem] border border-white/10 bg-[#0b1325]/90 shadow-[0_40px_120px_rgba(0,0,0,0.45)]"
+            >
+              <div
+                class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(127,214,232,0.18),transparent_28%),radial-gradient(circle_at_75%_20%,rgba(255,184,120,0.14),transparent_22%)]"
+              ></div>
+              <div
+                class="relative grid gap-6 p-5 sm:p-8 xl:grid-cols-[0.9fr_1.1fr] xl:p-10"
+              >
+                <article
+                  class="rounded-[1.8rem] border border-white/10 bg-[#08101f]/88 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:p-8"
+                >
+                  <p
+                    class="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#7fd6e8]/70"
+                  >
+                    Instant Voice Clone
+                  </p>
+                  <h2
+                    class="serif-display mt-3 text-4xl font-semibold leading-none text-[#f7f1e8]"
+                  >
+                    Clone sua voz com amostras curtas
+                  </h2>
+                  <p class="mt-4 text-base leading-7 text-[#d6d0c7]/72">
+                    Envie uma ou mais amostras, defina um nome claro e gere um
+                    novo voice_id via ElevenLabs Instant Voice Clone.
+                  </p>
+                  <div class="mt-6 grid gap-3 text-sm text-white/60">
+                    <div
+                      class="rounded-[1.2rem] border border-white/10 bg-white/[0.03] p-4"
+                    >
+                      Quanto mais arquivos você enviar, melhor tende a ficar o
+                      clone.
+                    </div>
+                    <div
+                      class="rounded-[1.2rem] border border-white/10 bg-white/[0.03] p-4"
+                    >
+                      Formatos aceitos: MP3, WAV, AAC, FLAC e OGG.
+                    </div>
+                    <div
+                      class="rounded-[1.2rem] border border-white/10 bg-white/[0.03] p-4"
+                    >
+                      Depois da criação, o voice_id já pode ser usado no Studio.
+                    </div>
+                  </div>
+                </article>
+                <article
+                  class="rounded-[1.8rem] border border-white/10 bg-[#08101f]/88 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:p-8"
+                >
+                  <div
+                    class="rounded-[1.5rem] border border-[#f29c6b]/30 bg-[#f29c6b]/10 p-4 text-sm text-[#ffe0cf]"
+                  >
+                    Clone de voz instantâneo permanece no app Phoenix web nesta
+                    migração. Use o Studio desktop para gerar e ouvir áudios
+                    locais.
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- RECENTES: voices + local history -->
+            <section
+              id="view-recentes"
+              class="hidden grid gap-6 xl:grid-cols-[0.82fr_1.18fr]"
+            >
+              <aside
+                class="overflow-hidden rounded-[2rem] border border-white/10 bg-[#0a1120]/90"
+              >
+                <div class="border-b border-white/10 px-5 py-5 sm:px-6">
+                  <div class="flex items-center justify-between gap-3">
+                    <div>
+                      <p
+                        class="text-[11px] uppercase tracking-[0.28em] text-[#7fd6e8]/70"
+                      >
+                        Vozes disponíveis
+                      </p>
+                      <h2 class="mt-2 text-2xl font-semibold text-[#f7f1e8]">
+                        Escolha rápida
+                      </h2>
+                    </div>
+                    <div
+                      id="voices-count"
+                      class="rounded-full border border-white/10 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-white/50"
+                    >
+                      0 vozes
+                    </div>
+                  </div>
+                  <div class="mt-4">
+                    <label
+                      for="recent-voice-search"
+                      class="mb-1 block text-sm font-medium text-[#f7f1e8]"
+                      >Buscar voz</label
+                    >
+                    <input
+                      id="recent-voice-search"
+                      type="text"
+                      placeholder="Filtrar por nome, accent ou voice id"
+                      autocomplete="off"
+                      class="w-full rounded-[1.1rem] border border-white/10 bg-[#111b2f] px-4 py-3 text-sm text-[#f7f1e8] placeholder:text-white/30"
+                    />
+                  </div>
+                </div>
+                <div
+                  id="voices-list"
+                  class="max-h-[42rem] space-y-3 overflow-y-auto px-5 py-5 sm:px-6"
+                ></div>
+              </aside>
+
+              <div class="grid gap-6">
+                <section
+                  class="rounded-[2rem] border border-white/10 bg-[#0a1120]/90 p-5 sm:p-6"
+                >
+                  <div
+                    class="flex flex-wrap items-center justify-between gap-3"
+                  >
+                    <div>
+                      <p
+                        class="text-[11px] uppercase tracking-[0.28em] text-[#7fd6e8]/70"
+                      >
+                        Histórico
+                      </p>
+                      <h2 class="mt-2 text-2xl font-semibold text-[#f7f1e8]">
+                        Últimos áudios
+                      </h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div
+                        id="history-count"
+                        class="rounded-full border border-white/10 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-white/50"
+                      >
+                        0 locais
+                      </div>
+                      <button
+                        type="button"
+                        id="btn-refresh-history"
+                        class="rounded-full border border-white/10 px-4 py-2 text-sm font-semibold text-[#7fd6e8] transition hover:border-[#7fd6e8]/40 hover:bg-[#0f1b31]"
+                      >
+                        Atualizar
+                      </button>
+                    </div>
+                  </div>
+                  <div id="history-list" class="mt-6 grid gap-4 lg:grid-cols-2"></div>
+                </section>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

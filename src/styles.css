@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Match Phoenix TTS studio shell (layouts.ex + audio_live.ex tokens) */
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "SF Pro Text", system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.serif-display {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+}
+
+/* Hide default details marker to match summary styling */
+details summary::-webkit-details-marker {
+  display: none;
+}
